@@ -11,50 +11,24 @@
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --purple: #6c5ce7;
-      --purple-glow: rgba(108,92,231,.35);
-      --blue: #0984e3;
-      --cyan: #00cec9;
-      --green: #00b894;
-      --green-glow: rgba(0,184,148,.3);
-      --red: #ff6b6b;
-      --red-glow: rgba(255,107,107,.25);
-      --orange: #e17055;
-      --yellow: #ffeaa7;
-      --gold: #fdcb6e;
-      --pink: #fd79a8;
-      --bg: #0a0a1a;
-      --card: rgba(25,25,50,.85);
-      --card-solid: #16163a;
-      --card-hover: #1e1e48;
-      --text: #eef0ff;
-      --text-dim: #8888aa;
-      --border: rgba(108,92,231,.25);
-      --radius: 18px;
+      --purple: #6c5ce7; --purple-glow: rgba(108,92,231,.35);
+      --blue: #0984e3; --cyan: #00cec9;
+      --green: #00b894; --green-glow: rgba(0,184,148,.3);
+      --red: #ff6b6b; --red-glow: rgba(255,107,107,.25);
+      --orange: #e17055; --yellow: #ffeaa7; --gold: #fdcb6e; --pink: #fd79a8;
+      --bg: #0a0a1a; --card: rgba(25,25,50,.85); --card-solid: #16163a;
+      --text: #eef0ff; --text-dim: #8888aa; --border: rgba(108,92,231,.25); --radius: 18px;
     }
-    body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: var(--bg); color: var(--text);
-      min-height: 100dvh; overflow-x: hidden; position: relative;
-    }
+    body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); min-height: 100dvh; overflow-x: hidden; position: relative; }
     .bg-glow { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-    .bg-glow .orb {
-      position: absolute; border-radius: 50%; filter: blur(80px); opacity: .15;
-      animation: orb-float 12s ease-in-out infinite alternate;
-    }
+    .bg-glow .orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .15; animation: orb-float 12s ease-in-out infinite alternate; }
     .bg-glow .orb:nth-child(1) { width: 300px; height: 300px; background: var(--purple); top: -80px; left: -60px; }
     .bg-glow .orb:nth-child(2) { width: 250px; height: 250px; background: var(--blue); bottom: -60px; right: -40px; animation-delay: -4s; }
     .bg-glow .orb:nth-child(3) { width: 200px; height: 200px; background: var(--pink); top: 40%; left: 60%; animation-delay: -8s; }
     @keyframes orb-float { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(30px,-40px) scale(1.15); } }
-
     .screen { display: none; min-height: 100dvh; position: relative; z-index: 1; }
     .screen.active { display: flex; flex-direction: column; }
-
-    .btn {
-      padding: .85rem 2.2rem; border: none; border-radius: 14px; font-size: 1.05rem;
-      font-weight: 700; cursor: pointer; font-family: inherit;
-      transition: transform .12s, box-shadow .2s;
-    }
+    .btn { padding: .85rem 2.2rem; border: none; border-radius: 14px; font-size: 1.05rem; font-weight: 700; cursor: pointer; font-family: inherit; transition: transform .12s, box-shadow .2s; }
     .btn:active { transform: scale(.96); }
     .btn-primary { background: linear-gradient(135deg, var(--purple), var(--blue)); color: #fff; box-shadow: 0 4px 24px var(--purple-glow); }
     .btn-primary:hover { box-shadow: 0 6px 32px var(--purple-glow); transform: translateY(-1px); }
@@ -64,7 +38,7 @@
     .btn-ghost { background: transparent; color: var(--text-dim); border: 1px solid var(--border); }
 
     /* HOME */
-    #home { align-items: center; justify-content: center; padding: 1.5rem; text-align: center; gap: 1.2rem; }
+    #home { align-items: center; justify-content: center; padding: 1.5rem; text-align: center; gap: 1.1rem; }
     .logo-wrap { position: relative; }
     .logo-icon { font-size: 3.5rem; animation: float 3s ease-in-out infinite; }
     @keyframes float { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-8px) rotate(3deg); } }
@@ -72,28 +46,45 @@
     @keyframes pulse-glow { 0%,100% { opacity:.5; transform:scale(1); } 50% { opacity:1; transform:scale(1.1); } }
     .app-title { font-size: 1.7rem; font-weight: 900; letter-spacing: -.5px; }
     .app-title span { background: linear-gradient(135deg, var(--purple), var(--cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    .welcome-msg { color: var(--text-dim); font-size: .92rem; line-height: 1.5; }
+    .welcome-msg { color: var(--text-dim); font-size: .9rem; line-height: 1.5; }
     .welcome-msg strong { color: var(--yellow); }
     .stats-row { display: flex; gap: .6rem; width: 100%; max-width: 360px; }
-    .stat-card { flex: 1; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: .7rem .5rem; text-align: center; }
-    .stat-val { font-size: 1.5rem; font-weight: 900; }
+    .stat-card { flex: 1; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: .65rem .5rem; text-align: center; }
+    .stat-val { font-size: 1.4rem; font-weight: 900; }
     .stat-val.gold { color: var(--gold); } .stat-val.green { color: var(--green); } .stat-val.purple { color: var(--purple); }
-    .stat-lbl { font-size: .65rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: .8px; margin-top: 2px; }
-    .reward-bar { width: 100%; max-width: 360px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: .9rem 1.1rem; }
-    .reward-bar-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: .5rem; }
-    .reward-bar-label { font-size: .78rem; color: var(--text-dim); }
-    .reward-bar-pts { font-size: .82rem; font-weight: 700; color: var(--gold); }
+    .stat-lbl { font-size: .63rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: .8px; margin-top: 2px; }
+    .reward-bar { width: 100%; max-width: 360px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: .8rem 1rem; }
+    .reward-bar-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: .4rem; }
+    .reward-bar-label { font-size: .76rem; color: var(--text-dim); }
+    .reward-bar-pts { font-size: .8rem; font-weight: 700; color: var(--gold); }
     .track { height: 10px; background: rgba(255,255,255,.06); border-radius: 5px; overflow: hidden; }
     .track-fill { height: 100%; border-radius: 5px; transition: width .6s cubic-bezier(.4,0,.2,1); background: linear-gradient(90deg, var(--purple), var(--blue), var(--cyan)); background-size: 200% 100%; animation: shimmer 2s linear infinite; }
     @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
-    .rounds-wrap { width: 100%; max-width: 360px; }
-    .rounds-title { font-size: .8rem; color: var(--text-dim); margin-bottom: .5rem; text-align: left; text-transform: uppercase; letter-spacing: .8px; }
-    .rounds-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .45rem; }
-    .round-btn { background: var(--card); border: 2px solid transparent; color: var(--text); border-radius: 12px; padding: .55rem .3rem; font-size: .78rem; font-weight: 600; cursor: pointer; transition: all .2s; font-family: inherit; text-align: center; }
-    .round-btn.sel { border-color: var(--purple); background: rgba(108,92,231,.12); color: #fff; }
+
+    /* Level selector */
+    .level-toggle { display: flex; gap: .5rem; width: 100%; max-width: 360px; }
+    .level-btn {
+      flex: 1; background: var(--card); border: 2px solid transparent; color: var(--text-dim);
+      border-radius: 12px; padding: .55rem .4rem; font-size: .8rem; font-weight: 700;
+      cursor: pointer; font-family: inherit; transition: all .2s; text-align: center; position: relative;
+    }
+    .level-btn.sel { border-color: var(--purple); color: #fff; background: rgba(108,92,231,.12); }
+    .level-btn.locked { opacity: .4; cursor: not-allowed; }
+    .level-btn .lvl-badge {
+      display: inline-block; font-size: .6rem; padding: .1rem .4rem; border-radius: 6px;
+      margin-left: .3rem; vertical-align: middle;
+    }
+    .level-btn .lvl-badge.new { background: var(--orange); color: #fff; }
+    .level-btn .lvl-badge.lock { background: rgba(255,255,255,.1); color: var(--text-dim); }
+
     .mode-toggle { display: flex; gap: .5rem; width: 100%; max-width: 360px; }
-    .mode-btn { flex: 1; background: var(--card); border: 2px solid transparent; color: var(--text-dim); border-radius: 12px; padding: .6rem; font-size: .82rem; font-weight: 600; cursor: pointer; font-family: inherit; transition: all .2s; text-align: center; }
+    .mode-btn { flex: 1; background: var(--card); border: 2px solid transparent; color: var(--text-dim); border-radius: 12px; padding: .55rem; font-size: .8rem; font-weight: 600; cursor: pointer; font-family: inherit; transition: all .2s; text-align: center; }
     .mode-btn.sel { border-color: var(--green); color: var(--green); background: rgba(0,184,148,.08); }
+    .rounds-wrap { width: 100%; max-width: 360px; }
+    .rounds-title { font-size: .75rem; color: var(--text-dim); margin-bottom: .4rem; text-align: left; text-transform: uppercase; letter-spacing: .8px; }
+    .rounds-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; }
+    .round-btn { background: var(--card); border: 2px solid transparent; color: var(--text); border-radius: 12px; padding: .5rem .3rem; font-size: .76rem; font-weight: 600; cursor: pointer; transition: all .2s; font-family: inherit; text-align: center; }
+    .round-btn.sel { border-color: var(--purple); background: rgba(108,92,231,.12); color: #fff; }
     .home-actions { display: flex; flex-direction: column; gap: .5rem; width: 100%; max-width: 360px; align-items: center; }
     .home-sub-actions { display: flex; gap: .5rem; }
 
@@ -103,66 +94,67 @@
     .quiz-top-left { display: flex; align-items: center; gap: .6rem; }
     .quiz-back { background: none; border: none; color: var(--text-dim); font-size: 1.3rem; cursor: pointer; padding: .3rem; }
     .quiz-info { font-size: .82rem; color: var(--text-dim); }
+    .quiz-lvl-tag { font-size: .65rem; font-weight: 700; padding: .15rem .5rem; border-radius: 6px; }
+    .quiz-lvl-tag.lv1 { background: rgba(0,184,148,.15); color: var(--green); }
+    .quiz-lvl-tag.lv2 { background: rgba(230,112,85,.15); color: var(--orange); }
     .quiz-pts { font-size: .88rem; font-weight: 700; color: var(--gold); }
-    .quiz-bar { height: 5px; background: rgba(255,255,255,.06); border-radius: 3px; margin-bottom: 1rem; overflow: hidden; }
+    .quiz-bar { height: 5px; background: rgba(255,255,255,.06); border-radius: 3px; margin-bottom: .8rem; overflow: hidden; }
     .quiz-bar-fill { height: 100%; border-radius: 3px; transition: width .4s ease; background: linear-gradient(90deg, var(--green), var(--cyan)); }
-    .streak-banner { text-align: center; padding: .4rem; border-radius: 10px; font-size: .82rem; font-weight: 700; margin-bottom: .8rem; transition: all .3s; min-height: 30px; }
+    .streak-banner { text-align: center; padding: .35rem; border-radius: 10px; font-size: .82rem; font-weight: 700; margin-bottom: .6rem; transition: all .3s; min-height: 28px; }
     .streak-banner.active { background: rgba(253,203,110,.1); color: var(--gold); }
     .streak-banner.active .streak-fire { display: inline; }
     .streak-fire { display: none; }
 
     .q-card {
       background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 1.4rem 1.2rem; text-align: center; flex: 1; display: flex;
-      flex-direction: column; justify-content: center; gap: .9rem; margin-bottom: 1rem;
+      padding: 1.3rem 1.1rem; text-align: center; flex: 1; display: flex;
+      flex-direction: column; justify-content: center; gap: .8rem; margin-bottom: .8rem;
       transition: border-color .3s, box-shadow .3s;
     }
     .q-card.flash-green { border-color: var(--green); box-shadow: 0 0 30px var(--green-glow); }
     .q-card.flash-red { border-color: var(--red); box-shadow: 0 0 30px var(--red-glow); }
-    .q-num { font-size: .7rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1.5px; }
-    .q-french { font-size: 1.8rem; font-weight: 900; color: var(--yellow); line-height: 1.2; }
-    .q-inf { font-size: 1rem; color: var(--text-dim); font-style: italic; }
-
-    .q-section-label {
-      font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
-      color: var(--text-dim); margin-top: .3rem;
+    .q-type-badge {
+      display: inline-block; font-size: .62rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1px; padding: .2rem .6rem; border-radius: 6px; margin: 0 auto;
+      background: rgba(230,112,85,.12); color: var(--orange);
     }
-    .q-choices {
-      display: flex; flex-direction: column; gap: .45rem; width: 100%; max-width: 340px; margin: 0 auto;
-    }
+    .q-prompt { font-size: 1.7rem; font-weight: 900; color: var(--yellow); line-height: 1.2; }
+    .q-sub { font-size: .95rem; color: var(--text-dim); font-style: italic; }
+    .q-section-label { font-size: .66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text-dim); margin-top: .2rem; }
+    .q-choices { display: flex; flex-direction: column; gap: .4rem; width: 100%; max-width: 340px; margin: 0 auto; }
     .choice-btn {
-      width: 100%; padding: .7rem 1rem; background: rgba(255,255,255,.04);
+      width: 100%; padding: .65rem 1rem; background: rgba(255,255,255,.04);
       border: 2px solid rgba(255,255,255,.1); border-radius: 12px; color: var(--text);
       font-size: 1rem; font-weight: 600; cursor: pointer; font-family: inherit;
       transition: all .2s; text-align: center;
     }
     .choice-btn:hover:not(.locked) { border-color: var(--purple); background: rgba(108,92,231,.1); }
     .choice-btn:active:not(.locked) { transform: scale(.97); }
-    .choice-btn.correct { border-color: var(--green); background: rgba(0,184,148,.15); color: var(--green); }
-    .choice-btn.wrong { border-color: var(--red); background: rgba(255,107,107,.12); color: var(--red); opacity: .7; }
-    .choice-btn.dimmed { opacity: .35; }
+    .choice-btn.selected { border-color: var(--purple); background: rgba(108,92,231,.15); }
+    .choice-btn.correct { border-color: var(--green) !important; background: rgba(0,184,148,.15) !important; color: var(--green) !important; opacity: 1 !important; }
+    .choice-btn.wrong { border-color: var(--red) !important; background: rgba(255,107,107,.12) !important; color: var(--red) !important; opacity: .7 !important; }
+    .choice-btn.dimmed { opacity: .3 !important; }
     .choice-btn.locked { cursor: default; }
-
-    .q-feedback { min-height: 1.4rem; font-size: .88rem; font-weight: 600; }
+    .q-feedback { min-height: 1.3rem; font-size: .86rem; font-weight: 600; }
     .q-feedback.good { color: var(--green); }
     .q-feedback.bad { color: var(--red); }
-    .q-msg { font-size: .82rem; color: var(--text-dim); font-style: italic; min-height: 1.1rem; }
+    .q-msg { font-size: .8rem; color: var(--text-dim); font-style: italic; min-height: 1rem; }
     .quiz-btns { display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; }
-    .quiz-restart-wrap { text-align: center; margin-top: .8rem; }
+    .quiz-restart-wrap { text-align: center; margin-top: .6rem; }
 
     /* RESULTS */
-    #results { align-items: center; justify-content: center; padding: 1.5rem; text-align: center; gap: 1.2rem; }
+    #results { align-items: center; justify-content: center; padding: 1.5rem; text-align: center; gap: 1.1rem; }
     .res-emoji { font-size: 3.5rem; }
-    .res-score { font-size: 3.2rem; font-weight: 900; background: linear-gradient(135deg, var(--gold), var(--orange)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    .res-pts { font-size: 1.2rem; font-weight: 700; color: var(--gold); }
-    .res-total { font-size: .88rem; color: var(--text-dim); }
-    .res-streak-info { font-size: .85rem; color: var(--orange); font-weight: 600; }
+    .res-score { font-size: 3rem; font-weight: 900; background: linear-gradient(135deg, var(--gold), var(--orange)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .res-pts { font-size: 1.15rem; font-weight: 700; color: var(--gold); }
+    .res-total { font-size: .85rem; color: var(--text-dim); }
+    .res-streak-info { font-size: .83rem; color: var(--orange); font-weight: 600; }
     .review-list { width: 100%; max-width: 400px; }
-    .review-item { display: flex; align-items: center; gap: .5rem; padding: .45rem .7rem; background: var(--card); border-radius: 10px; margin-bottom: .35rem; font-size: .82rem; border: 1px solid var(--border); }
-    .review-item .ico { flex-shrink: 0; font-size: .95rem; }
+    .review-item { display: flex; align-items: center; gap: .5rem; padding: .4rem .7rem; background: var(--card); border-radius: 10px; margin-bottom: .3rem; font-size: .8rem; border: 1px solid var(--border); }
+    .review-item .ico { flex-shrink: 0; font-size: .9rem; }
     .review-item .txt { flex: 1; }
-    .review-item .ans { color: var(--green); font-weight: 600; font-size: .75rem; }
-    .res-email-status { font-size: .75rem; color: var(--text-dim); }
+    .review-item .ans { color: var(--green); font-weight: 600; font-size: .72rem; }
+    .res-email-status { font-size: .72rem; color: var(--text-dim); }
     .res-actions { display: flex; gap: .5rem; flex-wrap: wrap; justify-content: center; }
 
     /* CELEBRATION */
@@ -200,6 +192,7 @@
   <input type="hidden" name="_captcha" value="false">
   <input type="text" name="_honey" style="display:none">
   <input type="hidden" name="Score" id="emailScore">
+  <input type="hidden" name="Niveau" id="emailLevel">
   <input type="hidden" name="Série" id="emailSerie">
   <input type="hidden" name="Points totaux" id="emailTotal">
   <input type="hidden" name="Date" id="emailDate">
@@ -224,9 +217,15 @@
     </div>
     <div class="track"><div class="track-fill" id="rFill" style="width:0%"></div></div>
   </div>
+
+  <div class="level-toggle" id="levelToggle">
+    <button class="level-btn sel" data-level="1">Niveau 1</button>
+    <button class="level-btn locked" data-level="2">Niveau 2 <span class="lvl-badge lock">🔒 50 pts</span></button>
+  </div>
+
   <div class="mode-toggle">
-    <button class="mode-btn sel" id="modeNormal" data-mode="normal">Série en ordre</button>
-    <button class="mode-btn" id="modeRandom" data-mode="random">Révision mix</button>
+    <button class="mode-btn sel" data-mode="normal">Série en ordre</button>
+    <button class="mode-btn" data-mode="random">Révision mix</button>
   </div>
   <div class="rounds-wrap" id="roundsWrap">
     <div class="rounds-title">Choisis ta série</div>
@@ -247,27 +246,13 @@
     <div class="quiz-top-left">
       <button class="quiz-back" id="quizBack">←</button>
       <span class="quiz-info" id="qInfo">1/10</span>
+      <span class="quiz-lvl-tag lv1" id="qLvlTag">Niv. 1</span>
     </div>
     <span class="quiz-pts" id="qPts">0 pts</span>
   </div>
   <div class="quiz-bar"><div class="quiz-bar-fill" id="qBar" style="width:10%"></div></div>
   <div class="streak-banner" id="streakBanner"><span class="streak-fire">🔥</span> <span id="streakText"></span></div>
-
-  <div class="q-card" id="qCard">
-    <div class="q-num" id="qNum">Verbe #1</div>
-    <div class="q-french" id="qFr">être</div>
-    <div class="q-inf" id="qInf">To be</div>
-
-    <div class="q-section-label">Past Simple</div>
-    <div class="q-choices" id="choicesPast"></div>
-
-    <div class="q-section-label">Past Participle</div>
-    <div class="q-choices" id="choicesPP"></div>
-
-    <div class="q-feedback" id="qFb"></div>
-    <div class="q-msg" id="qMsg"></div>
-  </div>
-
+  <div class="q-card" id="qCard"></div>
   <div class="quiz-btns">
     <button class="btn btn-primary" id="btnNext" style="display:none;">Suivant →</button>
   </div>
@@ -376,52 +361,146 @@ const VERBS = [
 const MSGS_OK = ["Trop fort !","Easy !","GG !","Machine !","T'es chaud !","Facile !","Inarrêtable !","Propre !","Let's go !","Tu gères !","Carré !","On fire !","Bravo !","Nickel !","Continue !"];
 const MSGS_KO = ["Pas grave, retiens-le !","Ça viendra !","Allez, la prochaine !","Note-le bien !","Tu feras mieux !","C'est en forgeant...","On lâche rien !","Presque !","La prochaine c'est la bonne !","Accroche-toi !"];
 function randMsg(a) { return a[Math.floor(Math.random()*a.length)]; }
+function randItem(a) { return a[Math.floor(Math.random()*a.length)]; }
 
-const ROUND_SIZE = 10, REWARD_THRESHOLD = 50;
+const ROUND_SIZE = 10, REWARD_THRESHOLD = 50, LVL2_UNLOCK = 50;
 const $ = id => document.getElementById(id);
 
-function loadState() { try { return JSON.parse(localStorage.getItem('marius-v3')) || defState(); } catch { return defState(); } }
-function defState() { return { pts:0, rewards:0, best:0, log:[], round:0, mode:'normal' }; }
-function save() { localStorage.setItem('marius-v3', JSON.stringify(S)); }
+function loadState() { try { return JSON.parse(localStorage.getItem('marius-v4')) || defState(); } catch { return defState(); } }
+function defState() { return { pts:0, rewards:0, best:0, log:[], round:0, mode:'normal', level:1 }; }
+function save() { localStorage.setItem('marius-v4', JSON.stringify(S)); }
 
 let S = loadState();
 let quiz=[], qi=0, score=0, streak=0, maxStreak=0, results=[], done=false;
-let pickedPast=null, pickedPP=null;
+let pendingPicks = 0, totalPicks = 0;
 
 function shuffle(a) { for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
 
-function getWrongAnswers(correct, field) {
-  const normalizedCorrect = correct.split('/').map(s => s.trim().toLowerCase());
-  const pool = VERBS
-    .map(v => v[field].split('/')[0])
-    .filter(val => !normalizedCorrect.includes(val.toLowerCase()));
-  const unique = [...new Set(pool)];
-  shuffle(unique);
-  return unique.slice(0, 2);
+function getWrongs(correct, field) {
+  const norm = correct.split('/').map(s=>s.trim().toLowerCase());
+  const pool = [...new Set(VERBS.map(v=>v[field].split('/')[0]).filter(v=>!norm.includes(v.toLowerCase())))];
+  shuffle(pool);
+  return pool.slice(0,2);
 }
 
 function getRounds() {
   const r = [];
-  for (let i = 0; i < VERBS.length; i += ROUND_SIZE) {
-    r.push({ label: `${i+1}–${Math.min(i+ROUND_SIZE, VERBS.length)}`, verbs: VERBS.slice(i, i+ROUND_SIZE) });
-  }
+  for (let i=0; i<VERBS.length; i+=ROUND_SIZE)
+    r.push({ label:`${i+1}–${Math.min(i+ROUND_SIZE,VERBS.length)}`, verbs:VERBS.slice(i,i+ROUND_SIZE) });
   return r;
 }
 
 function show(id) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   $(id).classList.add('active');
   window.scrollTo(0,0);
 }
 
+/* ===== QUESTION TYPE GENERATORS ===== */
+
+// Level 1: Show French + infinitive → pick past simple & past participle
+function genLv1(v) {
+  return {
+    type: 'past_forms',
+    typeName: 'Trouve les past forms',
+    prompt: v.fr,
+    sub: v.inf,
+    sections: [
+      { label: 'Past Simple', correct: v.past, field: 'past' },
+      { label: 'Past Participle', correct: v.pp, field: 'pp' }
+    ],
+    answer: `${v.past} / ${v.pp}`
+  };
+}
+
+// Level 2 question types
+function genLv2_blindPast(v) {
+  // Show ONLY French (no infinitive) → pick past simple & past participle
+  return {
+    type: 'blind_past',
+    typeName: 'Sans filet !',
+    prompt: v.fr,
+    sub: '???',
+    sections: [
+      { label: 'Past Simple', correct: v.past, field: 'past' },
+      { label: 'Past Participle', correct: v.pp, field: 'pp' }
+    ],
+    answer: `${v.inf} → ${v.past} / ${v.pp}`
+  };
+}
+
+function genLv2_findInfinitive(v) {
+  // Show French → pick the correct English infinitive
+  return {
+    type: 'find_inf',
+    typeName: 'Trouve l\'infinitif',
+    prompt: v.fr,
+    sub: null,
+    sections: [
+      { label: 'Infinitif en anglais', correct: v.inf, field: 'inf' }
+    ],
+    answer: v.inf
+  };
+}
+
+function genLv2_findFrench(v) {
+  // Show past simple + past participle → pick the French translation
+  return {
+    type: 'find_french',
+    typeName: 'Trouve la traduction',
+    prompt: v.past.split('/')[0] + ' / ' + v.pp.split('/')[0],
+    sub: null,
+    sections: [
+      { label: 'Traduction française', correct: v.fr, field: 'fr' }
+    ],
+    answer: `${v.inf} → ${v.fr}`
+  };
+}
+
+function genLv2_reversePast(v) {
+  // Show English infinitive only (no French) → pick past simple & past participle
+  return {
+    type: 'reverse_past',
+    typeName: 'English only !',
+    prompt: v.inf,
+    sub: null,
+    sections: [
+      { label: 'Past Simple', correct: v.past, field: 'past' },
+      { label: 'Past Participle', correct: v.pp, field: 'pp' }
+    ],
+    answer: `${v.past} / ${v.pp}`
+  };
+}
+
+function genLevel2Question(v) {
+  const generators = [genLv2_blindPast, genLv2_findInfinitive, genLv2_findFrench, genLv2_reversePast];
+  return randItem(generators)(v);
+}
+
+/* ===== QUIZ ENGINE ===== */
+
 function updateHome() {
   $('sPoints').textContent = S.pts;
   $('sRewards').textContent = S.rewards;
-  $('sBest').textContent = S.best > 0 ? S.best+'/10' : '—';
+  $('sBest').textContent = S.best>0 ? S.best+'/10' : '—';
   const mod = S.pts % REWARD_THRESHOLD;
   $('rPts').textContent = `${mod} / ${REWARD_THRESHOLD}`;
   $('rFill').style.width = (mod/REWARD_THRESHOLD*100)+'%';
-  document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('sel', b.dataset.mode===S.mode));
+
+  // Level buttons
+  const lv2Unlocked = S.pts >= LVL2_UNLOCK || S.level === 2;
+  document.querySelectorAll('.level-btn').forEach(b => {
+    const lv = parseInt(b.dataset.level);
+    if (lv === 2) {
+      b.classList.toggle('locked', !lv2Unlocked);
+      b.innerHTML = lv2Unlocked
+        ? 'Niveau 2 <span class="lvl-badge new">HARD</span>'
+        : 'Niveau 2 <span class="lvl-badge lock">🔒 50 pts</span>';
+    }
+    b.classList.toggle('sel', lv === S.level);
+  });
+
+  document.querySelectorAll('.mode-btn').forEach(b=>b.classList.toggle('sel', b.dataset.mode===S.mode));
   $('roundsWrap').style.display = S.mode==='normal' ? '' : 'none';
   const rounds = getRounds(), grid = $('roundsGrid');
   grid.innerHTML = '';
@@ -429,20 +508,24 @@ function updateHome() {
     const b = document.createElement('button');
     b.className = 'round-btn'+(i===S.round?' sel':'');
     b.textContent = r.label;
-    b.onclick = () => { S.round=i; save(); updateHome(); };
+    b.onclick = ()=>{ S.round=i; save(); updateHome(); };
     grid.appendChild(b);
   });
 }
 
 function startQuiz() {
-  quiz = S.mode==='random' ? shuffle([...VERBS]).slice(0,ROUND_SIZE) : [...getRounds()[S.round].verbs];
+  const verbs = S.mode==='random' ? shuffle([...VERBS]).slice(0,ROUND_SIZE) : [...getRounds()[S.round].verbs];
+  quiz = verbs.map(v => ({ verb: v, question: S.level===1 ? genLv1(v) : genLevel2Question(v) }));
   qi=0; score=0; streak=0; maxStreak=0; results=[]; done=false;
+  const tag = $('qLvlTag');
+  tag.className = 'quiz-lvl-tag ' + (S.level===1?'lv1':'lv2');
+  tag.textContent = S.level===1 ? 'Niv. 1' : 'Niv. 2';
   show('quiz'); showQ();
 }
 
-function buildChoices(container, correct, field, onPick) {
+function buildChoiceGroup(container, correct, field, onPick) {
   const displayCorrect = correct.split('/')[0];
-  const wrongs = getWrongAnswers(correct, field);
+  const wrongs = getWrongs(correct, field);
   const options = shuffle([displayCorrect, ...wrongs]);
   container.innerHTML = '';
   options.forEach(opt => {
@@ -451,108 +534,105 @@ function buildChoices(container, correct, field, onPick) {
     btn.textContent = opt;
     btn.onclick = () => {
       if (done) return;
-      container.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
+      container.querySelectorAll('.choice-btn').forEach(b => { b.classList.remove('selected'); b.style.borderColor=''; b.style.background=''; });
       btn.classList.add('selected');
-      btn.style.borderColor = 'var(--purple)';
-      btn.style.background = 'rgba(108,92,231,.15)';
-      onPick(opt);
-      tryAutoCheck();
+      container._picked = opt;
+      pendingPicks--;
+      if (pendingPicks <= 0) doCheck();
     };
     container.appendChild(btn);
   });
 }
 
 function showQ() {
-  const v = quiz[qi];
+  const { verb: v, question: q } = quiz[qi];
   $('qInfo').textContent = `${qi+1}/${quiz.length}`;
   $('qPts').textContent = score+' pts';
   $('qBar').style.width = ((qi+1)/quiz.length*100)+'%';
-  $('qNum').textContent = `Verbe #${v.id}`;
-  $('qFr').textContent = v.fr;
-  $('qInf').textContent = v.inf;
-  $('qFb').textContent = ''; $('qFb').className = 'q-feedback';
-  $('qMsg').textContent = '';
-  $('qCard').className = 'q-card';
   $('btnNext').style.display = 'none';
-  done = false; pickedPast = null; pickedPP = null;
+  done = false;
   updateStreak();
-  buildChoices($('choicesPast'), v.past, 'past', val => { pickedPast = val; });
-  buildChoices($('choicesPP'), v.pp, 'pp', val => { pickedPP = val; });
-}
 
-function tryAutoCheck() {
-  if (pickedPast !== null && pickedPP !== null && !done) doCheck();
+  const card = $('qCard');
+  card.className = 'q-card';
+
+  let html = '';
+  if (S.level === 2) html += `<div class="q-type-badge">${q.typeName}</div>`;
+  html += `<div class="q-prompt">${q.prompt}</div>`;
+  if (q.sub) html += `<div class="q-sub">${q.sub}</div>`;
+
+  totalPicks = q.sections.length;
+  pendingPicks = totalPicks;
+
+  q.sections.forEach((sec, i) => {
+    html += `<div class="q-section-label">${sec.label}</div>`;
+    html += `<div class="q-choices" id="sec${i}"></div>`;
+  });
+
+  html += '<div class="q-feedback" id="qFb"></div>';
+  html += '<div class="q-msg" id="qMsg"></div>';
+  card.innerHTML = html;
+
+  q.sections.forEach((sec, i) => {
+    buildChoiceGroup($(`sec${i}`), sec.correct, sec.field, ()=>{});
+  });
 }
 
 function doCheck() {
   if (done) return;
   done = true;
-  const v = quiz[qi];
-  const pastCorrectList = v.past.split('/').map(s=>s.trim().toLowerCase());
-  const ppCorrectList = v.pp.split('/').map(s=>s.trim().toLowerCase());
-  const pOk = pastCorrectList.includes(pickedPast.toLowerCase());
-  const ppOk = ppCorrectList.includes(pickedPP.toLowerCase());
-  const ok = pOk && ppOk;
+  const { verb: v, question: q } = quiz[qi];
+  let allOk = true;
 
-  // Highlight choices
-  lockChoices($('choicesPast'), v.past);
-  lockChoices($('choicesPP'), v.pp);
+  q.sections.forEach((sec, i) => {
+    const container = $(`sec${i}`);
+    const picked = container._picked || '';
+    const correctList = sec.correct.split('/').map(s=>s.trim().toLowerCase());
+    const isOk = correctList.includes(picked.toLowerCase());
+    if (!isOk) allOk = false;
 
-  if (ok) {
+    container.querySelectorAll('.choice-btn').forEach(btn => {
+      btn.classList.add('locked');
+      const btnCorrect = correctList.includes(btn.textContent.toLowerCase());
+      const wasSelected = btn.classList.contains('selected');
+      if (btnCorrect) btn.classList.add('correct');
+      else if (wasSelected) btn.classList.add('wrong');
+      else btn.classList.add('dimmed');
+      btn.style.borderColor = ''; btn.style.background = '';
+    });
+  });
+
+  const fb = $('qFb'), msg = $('qMsg');
+  if (allOk) {
     score++; streak++;
     if (streak > maxStreak) maxStreak = streak;
     snd('ok');
-    $('qFb').className = 'q-feedback good';
-    $('qFb').innerHTML = '✅ Correct !';
-    $('qMsg').textContent = randMsg(MSGS_OK);
+    fb.className = 'q-feedback good'; fb.innerHTML = '✅ Correct !';
+    msg.textContent = randMsg(MSGS_OK);
     $('qCard').classList.add('flash-green');
   } else {
     streak = 0; snd('ko');
-    $('qFb').className = 'q-feedback bad';
-    let fix = '❌ ';
-    if (!pOk) fix += `Past simple → ${v.past}  `;
-    if (!ppOk) fix += `Past participle → ${v.pp}`;
-    $('qFb').innerHTML = fix;
-    $('qMsg').textContent = randMsg(MSGS_KO);
+    fb.className = 'q-feedback bad';
+    fb.innerHTML = '❌ Réponse : ' + q.answer;
+    msg.textContent = randMsg(MSGS_KO);
     $('qCard').classList.add('flash-red');
   }
   updateStreak();
-  results.push({ v, pOk, ppOk, ok });
+  results.push({ v, ok: allOk, answer: q.answer, typeName: q.typeName || '' });
   $('qPts').textContent = score+' pts';
   $('btnNext').style.display = '';
 }
 
-function lockChoices(container, correctVal) {
-  const correctList = correctVal.split('/').map(s=>s.trim().toLowerCase());
-  container.querySelectorAll('.choice-btn').forEach(btn => {
-    btn.classList.add('locked');
-    const isCorrect = correctList.includes(btn.textContent.toLowerCase());
-    const wasSelected = btn.classList.contains('selected');
-    if (isCorrect) {
-      btn.classList.add('correct');
-      btn.style.borderColor = ''; btn.style.background = '';
-    } else if (wasSelected && !isCorrect) {
-      btn.classList.add('wrong');
-      btn.style.borderColor = ''; btn.style.background = '';
-    } else {
-      btn.classList.add('dimmed');
-      btn.style.borderColor = ''; btn.style.background = '';
-    }
-  });
-}
-
 function updateStreak() {
   const ban = $('streakBanner');
-  if (streak >= 2) {
+  if (streak>=2) {
     ban.className = 'streak-banner active';
     let lbl = streak>=7?'LEGENDARY':streak>=5?'UNSTOPPABLE':streak>=3?'COMBO':'STREAK';
     $('streakText').textContent = `${lbl} x${streak} !`;
-  } else {
-    ban.className = 'streak-banner'; $('streakText').textContent = '';
-  }
+  } else { ban.className = 'streak-banner'; $('streakText').textContent = ''; }
 }
 
-function doNext() { qi++; if (qi>=quiz.length) finish(); else showQ(); }
+function doNext() { qi++; if(qi>=quiz.length) finish(); else showQ(); }
 
 function finish() {
   const before = S.pts;
@@ -569,27 +649,26 @@ function finish() {
   results.forEach(r => {
     const d = document.createElement('div');
     d.className = 'review-item';
-    d.innerHTML = `<span class="ico">${r.ok?'✅':'❌'}</span><span class="txt">${r.v.inf} — ${r.v.fr}</span>${!r.ok?`<span class="ans">${r.v.past} / ${r.v.pp}</span>`:''}`;
+    d.innerHTML = `<span class="ico">${r.ok?'✅':'❌'}</span><span class="txt">${r.v.inf} — ${r.v.fr}</span>${!r.ok?`<span class="ans">${r.answer}</span>`:''}`;
     rl.appendChild(d);
   });
   sendEmail();
   show('results');
-  if (Math.floor(S.pts/REWARD_THRESHOLD) > Math.floor(before/REWARD_THRESHOLD)) {
-    setTimeout(celebrate, 1800);
-  }
+  if (Math.floor(S.pts/REWARD_THRESHOLD) > Math.floor(before/REWARD_THRESHOLD)) setTimeout(celebrate, 1800);
 }
 
 function sendEmail() {
   try {
     const now = new Date();
     const ts = now.toLocaleDateString('fr-BE')+' '+now.toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'});
-    const serieName = S.mode==='random' ? 'Révision mix' : `Série ${S.round+1} (verbes ${S.round*10+1}–${Math.min(S.round*10+10,VERBS.length)})`;
-    const details = results.map(r=>`${r.ok?'✓':'✗'} ${r.v.inf} (${r.v.fr}) → ${r.v.past} / ${r.v.pp}`).join('\n');
+    const sn = S.mode==='random' ? 'Révision mix' : `Série ${S.round+1} (verbes ${S.round*10+1}–${Math.min(S.round*10+10,VERBS.length)})`;
+    const det = results.map(r=>`${r.ok?'✓':'✗'} ${r.v.inf} (${r.v.fr}) → ${r.answer}`).join('\n');
     $('emailScore').value = `${score}/${quiz.length}`;
-    $('emailSerie').value = serieName;
+    $('emailLevel').value = `Niveau ${S.level}`;
+    $('emailSerie').value = sn;
     $('emailTotal').value = S.pts+' points';
     $('emailDate').value = ts;
-    $('emailDetails').value = details;
+    $('emailDetails').value = det;
     $('emailStreak').value = maxStreak;
     $('emailForm').submit();
     $('resEmail').textContent = '📧 Résultats envoyés à papa';
@@ -607,73 +686,52 @@ function celebrate() {
 
 function confettiAnim() {
   const colors = ['#fdcb6e','#e17055','#6c5ce7','#00b894','#0984e3','#ff6b6b','#fd79a8','#55efc4','#ffeaa7'];
-  for (let i=0;i<100;i++) {
-    const p = document.createElement('div'); p.className = 'confetti';
-    p.style.left = Math.random()*100+'vw';
-    p.style.background = colors[Math.floor(Math.random()*colors.length)];
-    p.style.width = (5+Math.random()*10)+'px';
-    p.style.height = (5+Math.random()*10)+'px';
-    p.style.animationDuration = (2+Math.random()*3)+'s';
-    p.style.animationDelay = Math.random()*2.5+'s';
-    document.body.appendChild(p);
-    setTimeout(()=>p.remove(),7000);
+  for(let i=0;i<100;i++){
+    const p=document.createElement('div');p.className='confetti';
+    p.style.left=Math.random()*100+'vw';p.style.background=colors[Math.floor(Math.random()*colors.length)];
+    p.style.width=(5+Math.random()*10)+'px';p.style.height=(5+Math.random()*10)+'px';
+    p.style.animationDuration=(2+Math.random()*3)+'s';p.style.animationDelay=Math.random()*2.5+'s';
+    document.body.appendChild(p);setTimeout(()=>p.remove(),7000);
   }
 }
 
 function snd(type) {
   try {
-    const c = new (window.AudioContext||window.webkitAudioContext)();
-    if (type==='ok') {
-      [[523,0],[659,.1],[784,.2]].forEach(([f,d])=>{
-        const o=c.createOscillator(),g=c.createGain();
-        o.connect(g);g.connect(c.destination);o.type='sine';o.frequency.value=f;
-        g.gain.setValueAtTime(.12,c.currentTime+d);
-        g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d+.18);
-        o.start(c.currentTime+d);o.stop(c.currentTime+d+.18);
-      });
-      setTimeout(()=>c.close(),500);
-    } else {
-      const o=c.createOscillator(),g=c.createGain();
-      o.connect(g);g.connect(c.destination);o.type='sawtooth';o.frequency.value=180;
-      g.gain.setValueAtTime(.07,c.currentTime);
-      g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.3);
-      o.start();o.stop(c.currentTime+.3);
-      setTimeout(()=>c.close(),500);
-    }
-  } catch {}
+    const c=new(window.AudioContext||window.webkitAudioContext)();
+    if(type==='ok'){[[523,0],[659,.1],[784,.2]].forEach(([f,d])=>{const o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.12,c.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d+.18);o.start(c.currentTime+d);o.stop(c.currentTime+d+.18);});setTimeout(()=>c.close(),500);}
+    else{const o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type='sawtooth';o.frequency.value=180;g.gain.setValueAtTime(.07,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.3);o.start();o.stop(c.currentTime+.3);setTimeout(()=>c.close(),500);}
+  } catch{}
 }
 
 function victoryMusic() {
-  try {
-    const c = new (window.AudioContext||window.webkitAudioContext)();
-    const melody = [[392,.15],[440,.15],[494,.15],[523,.2],[0,.05],[523,.12],[587,.12],[659,.2],[0,.05],[784,.15],[659,.12],[784,.35]];
-    let t = c.currentTime;
-    melody.forEach(([f,d])=>{
-      if(f>0){const o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.001,t+d*.9);o.start(t);o.stop(t+d);}
-      t+=d;
-    });
-    setTimeout(()=>c.close(),4000);
-  } catch {}
+  try{const c=new(window.AudioContext||window.webkitAudioContext)();const m=[[392,.15],[440,.15],[494,.15],[523,.2],[0,.05],[523,.12],[587,.12],[659,.2],[0,.05],[784,.15],[659,.12],[784,.35]];let t=c.currentTime;m.forEach(([f,d])=>{if(f>0){const o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.001,t+d*.9);o.start(t);o.stop(t+d);}t+=d;});setTimeout(()=>c.close(),4000);}catch{}
 }
 
 function showHist() {
-  const l = $('histList');
-  if(!S.log.length) { l.innerHTML='<div class="hist-empty">Pas encore de récompense.<br>Continue à jouer pour débloquer du temps Brawl Stars !</div>'; }
-  else { l.innerHTML=S.log.map((d,i)=>`<div class="hist-item"><span>🎮 +30 min Brawl Stars (#${i+1})</span><span style="color:var(--text-dim);font-size:.78rem;">${d}</span></div>`).join(''); }
+  const l=$('histList');
+  if(!S.log.length){l.innerHTML='<div class="hist-empty">Pas encore de récompense.<br>Continue à jouer pour débloquer du temps Brawl Stars !</div>';}
+  else{l.innerHTML=S.log.map((d,i)=>`<div class="hist-item"><span>🎮 +30 min Brawl Stars (#${i+1})</span><span style="color:var(--text-dim);font-size:.78rem;">${d}</span></div>`).join('');}
   show('history');
 }
 
+// Events
 $('btnPlay').onclick = startQuiz;
 $('btnNext').onclick = doNext;
 $('btnRestart').onclick = startQuiz;
-$('quizBack').onclick = ()=>{ if(confirm('Quitter le quiz ? Ta progression sera perdue.')){updateHome();show('home');} };
+$('quizBack').onclick = ()=>{ if(confirm('Quitter le quiz ?')){updateHome();show('home');} };
 $('btnResRetry').onclick = startQuiz;
 $('btnResHome').onclick = ()=>{ updateHome(); show('home'); };
 $('btnCelebOk').onclick = ()=>{ updateHome(); show('home'); };
 $('btnHistory').onclick = showHist;
 $('histBack').onclick = ()=>{ updateHome(); show('home'); };
 $('btnReset').onclick = ()=>{ if(confirm('Remettre tous les points à zéro ?')){S=defState();save();updateHome();} };
+
 document.querySelectorAll('.mode-btn').forEach(b=>{ b.onclick=()=>{S.mode=b.dataset.mode;save();updateHome();}; });
+document.querySelectorAll('.level-btn').forEach(b=>{ b.onclick=()=>{
+  const lv = parseInt(b.dataset.level);
+  if(lv===2 && S.pts < LVL2_UNLOCK) return;
+  S.level = lv; save(); updateHome();
+};});
 
 updateHome();
 </script>
